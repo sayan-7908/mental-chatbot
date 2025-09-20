@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mon-AI – Your Virtual Wellness Friend{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='media/monailogo.svg') }}" type="image/x-icon">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <!-- Logo -->
+            <img src="{{ url_for('static', filename='media/monlogo.jpg') }}" 
+                 alt="Mind-AI Logo" 
+                 class="logo">
+
+            <div class="brand-section">
+                <h2>Mon-AI</h2>
+            </div>
+
+            <!-- Navigation links -->
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('chat') }}">Chat</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('game') }}">Mood Games</a></li>
+            </ul>
+
+            <!-- Chat button -->
+            <a href="{{ url_for('chat') }}" id="start_chat">Start Chat</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        <!-- Page-specific content goes here -->
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <h3>Mon-AI</h3>
+                <p>
+                    Mon-AI was thoughtfully designed by some passionate developers during the 
+                    <strong>Hackoasis 2.0</strong> hackathon — with the mission of building a calm, 
+                    supportive space for everyone. Our goal is to provide a virtual companion that helps 
+                    people reflect, express themselves, and feel supported through empathy, positivity, 
+                    and self-care guidance.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="{{ url_for('home') }}">Home</a><br>
+                <a href="{{ url_for('chat') }}">Chat</a><br>
+                <a href="{{ url_for('about') }}">About</a><br>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Mon-AI. Built with love for wellness and care.</p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

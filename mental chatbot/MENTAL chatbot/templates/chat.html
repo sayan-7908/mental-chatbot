@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}
+Mon-AI – Chat with Mon-AI
+{% endblock %}
+
+{% block content %}
+<div class="chat-section">
+    <div class="tutorial-box">
+        <h2>🗣 How Mon-AI Helps</h2>
+        <video controls muted loop>
+            <source src="{{ url_for('static', filename='media/.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="chat-container" id="chat">
+        <h2>Chat with Mon-AI</h2>
+        <div id="chat-box" class="chat-box"></div>
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Type how you feel..." autocomplete="off">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</div>
+
+<!-- Crisis popup -->
+<div id="crisisPopup" class="popup">
+    <div class="popup-content">
+        <span id="closePopup">&times;</span>
+        <p>It seems like you might be in distress. Please contact a professional for help immediately. 💙</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

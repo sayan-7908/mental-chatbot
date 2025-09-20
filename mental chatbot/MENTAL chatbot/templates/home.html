@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}
+Mon-AI – Your Calm Companion
+{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="text-content">
+        <h1>Refresh your mind<br>Find peace with Mon-AI</h1>
+        <p>Your virtual companion for <strong id="changing-word">Mental Wellness</strong></p><br>
+        <a href="/chat" class="chat-btn">Chat with Mon-AI</a>
+    </div>
+    <div class="video-content">
+        <video autoplay muted loop aria-label="Meditation background video">
+            <source src="{{ url_for('static', filename='media/Mon-AI.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
+
+<script>
+    const words = [
+        "Mental Wellness",
+        "Peace of Mind",
+        "Emotional Balance",
+        "Calm Living",
+        "Positive Energy"
+    ];
+    let index = 0;
+    const wordElement = document.getElementById("changing-word");
+
+    setInterval(() => {
+        index = (index + 1) % words.length;
+        wordElement.textContent = words[index];
+    }, 1000); 
+</script>
+{% endblock %}

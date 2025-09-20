@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}MonAI – Mood Boost Game{% endblock %}
+
+{% block content %}
+<div class="game-wrapper">
+    <h1 style="text-align:center; margin-bottom:20px;">🌱 Mood-Boost Mini Game 🌱</h1>
+    <p style="text-align:center;">Click the floating emojis to collect positive vibes and boost your mood ✨</p>
+
+    <div class="mood-game-container">
+        <div id="emoji-container"></div>
+    </div>
+
+    <p style="text-align:center; margin-top:10px;">Mood Points: <span id="score">0</span></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+const emojiContainer = document.getElementById('emoji-container');
+const scoreEl = document.getElementById('score');
+let score = 0;
+const emojis = ['😊', '🌱', '✨', '❤️', '🌸','🤍'];
+
+function createEmoji() {
+    const emoji = document.createElement('div');
+    emoji.classList.add('emoji');
+    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+    const containerWidth = emojiContainer.offsetWidth;
+    const containerHeight = emojiContainer.offsetHeight;
+    const centerX = containerWidth / 2 - 25; 
+    const centerY = containerHeight / 2 - 25;
+
+    const offsetX = (Math.random() - 0.5) * 50; 
+    const offsetY = (Math.random() - 0.5) * 50;
+
+    emoji.style.left = `${centerX + offsetX}px`;
+    emoji.style.top = `${centerY + offsetY}px`;
+
+    emoji.addEventListener('click', () => {
+        score += 1;
+        scoreEl.textContent = score;
+        emoji.remove();
+    });
+
+    emojiContainer.appendChild(emoji);
+
+    setTimeout(() => {
+        if (emoji.parentElement) emoji.remove();
+    }, 5000);
+}
+
+setInterval(createEmoji, 800);
+</script>
+{% endblock %}
